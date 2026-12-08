@@ -67,8 +67,6 @@ inline const char* HookScript() {
   // 账号信息白名单核心（可选）：存在才加载，旧版插件没有这个文件时摘要照常工作（只是不显示账号条）
   const ACCOUNT_FILE = path.join(PLUGIN, "shared", "account-core.js");
   const PAGE_FILE = path.join(PLUGIN, "media", "summary-page.js");
-  // 输入框动画皮肤（可选）：与摘要同一份插件资源，存在才加载
-  const SKIN_FILE = path.join(PLUGIN, "media", "input-skins.js");
   // 提示词优化页面（可选）：存在才加载，缺失时只清理旧界面，不影响摘要
   const OPT_FILE = path.join(PLUGIN, "media", "prompt-optimizer-page.js");
   const PREF = path.join(ROOT, "i18n-pref.json");
@@ -298,7 +296,6 @@ inline const char* HookScript() {
     const out = [];
     try { out.push({ what: "翻译", ...i18nCode(reg) }); } catch (e) { log(`读取翻译脚本失败：${e && e.message}`); }
     try { out.push({ what: "摘要", ...summaryCode() }); } catch (e) { log(`读取摘要脚本失败：${e && e.message}`); }
-    try { out.push({ what: "皮肤", code: readText(SKIN_FILE) }); } catch (e) { /* 未安装皮肤资源时跳过，不影响摘要 */ }
     try { out.push({ what: "提示", code: toastCode() }); } catch (e) { log(`读取加载状态失败：${e && e.message}`); }
     return out.filter((p) => p.code);
   }
